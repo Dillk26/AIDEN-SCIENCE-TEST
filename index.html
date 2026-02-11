@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Earth Science & Class Prep | Mr. Marino</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        .correct-answer { background-color: #dcfce7 !important; border-color: #22c55e !important; color: #166534 !important; }
+        .wrong-answer { background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b !important; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-earth-americas text-indigo-600 text-2xl"></i>
+                    <span class="font-bold text-xl tracking-tight text-slate-900">Earth Science Prep</span>
+                </div>
+                <div class="flex space-x-4 items-center">
+                    <button onclick="switchTab('study')" id="btn-study" class="px-3 py-2 rounded-md text-sm font-medium bg-indigo-50 text-indigo-700 transition-colors">Study Guide</button>
+                    <button onclick="switchTab('quiz')" id="btn-quiz" class="px-3 py-2 rounded-md text-sm font-medium text-slate-600 hover:text-indigo-600 hover:bg-slate-50 transition-colors">Practice Quiz</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        
+        <!-- VIEW: STUDY GUIDE -->
+        <div id="view-study" class="fade-in space-y-8">
+            
+            <div class="text-center mb-10">
+                <h1 class="text-3xl font-bold text-slate-900 mb-2">Unit Review & Class Procedures</h1>
+                <p class="text-slate-500">Review the core concepts before taking the test.</p>
+            </div>
+
+            <!-- Concept Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- Topic 1 -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-2 bg-blue-100 rounded-lg text-blue-600"><i class="fa-solid fa-clock"></i></div>
+                        <h2 class="text-xl font-bold">Relative vs. Absolute Dating</h2>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-600">
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> <span><strong>Relative Dating:</strong> Determines order (older/younger) without exact numbers. <em>(e.g., Jacob is older than his sister).</em></span></li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> <span><strong>Superposition:</strong> In undisturbed rock layers, the oldest is at the bottom, youngest at the top.</span></li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> <span><strong>Cross-Cutting:</strong> A fault or intrusion is always <em>younger</em> than the rock it cuts through.</span></li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> <span><strong>Absolute Dating:</strong> Uses radioactive decay (like in meteorites) to find exact age. Earth is approx <strong>4.6 billion years old</strong>.</span></li>
+                    </ul>
+                </div>
+
+                <!-- Topic 2 -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-2 bg-amber-100 rounded-lg text-amber-600"><i class="fa-solid fa-bone"></i></div>
+                        <h2 class="text-xl font-bold">Fossils & The Rock Record</h2>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-600">
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> <span><strong>Formation:</strong> Organism dies -> Sediment covers it -> Soft parts decay -> Sediment hardens to rock.</span></li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> <span><strong>Bias:</strong> Hard parts (bones/shells) fossilize easier than soft bodies. Land organisms fossilize <em>less</em> often than aquatic ones.</span></li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> <span><strong>Burgess Shale:</strong> Rare discovery by Charles Walcott showing soft-bodied ancient ocean life.</span></li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> <span><strong>Environmental Change:</strong> Finding marine fossils (sharks) on a prairie proves the area was once underwater.</span></li>
+                    </ul>
+                </div>
+
+                <!-- Topic 3 -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-2 bg-purple-100 rounded-lg text-purple-600"><i class="fa-solid fa-dna"></i></div>
+                        <h2 class="text-xl font-bold">Evolution & Evidence</h2>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-600">
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> <span><strong>Homologous Structures:</strong> Different species with similar bone structures (even if used differently) suggest a <strong>Common Ancestor</strong>.</span></li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> <span><strong>Vestigial Structures:</strong> Body parts with no current function (e.g., whale leg bones, snake leg nubs) are remnants of ancestors.</span></li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> <span><strong>Embryology:</strong> Similar patterns in early development (embryos) imply shared ancestry.</span></li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> <span><strong>Whales & Pigs:</strong> Genetic evidence suggests they shared a common ancestor ~55-65 million years ago.</span></li>
+                    </ul>
+                </div>
+
+                <!-- Topic 4 -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-2 bg-red-100 rounded-lg text-red-600"><i class="fa-solid fa-school"></i></div>
+                        <h2 class="text-xl font-bold">Mr. Marino's Class Rules</h2>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-600">
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> <span><strong>The Bell:</strong> Be in your seat when it rings. Stay in your seat until it rings to dismiss.</span></li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> <span><strong>The Chime:</strong> When Mr. Marino rings the chime: Voices off, eyes on teacher immediately.</span></li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> <span><strong>Late Work:</strong> -10% per day. Not accepted after 5 days.</span></li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> <span><strong>Cleanup:</strong> You are responsible for your table area and shared materials.</span></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- VIEW: QUIZ -->
+        <div id="view-quiz" class="hidden fade-in max-w-3xl mx-auto">
+            
+            <!-- Quiz Start Screen -->
+            <div id="quiz-start" class="text-center py-12 bg-white rounded-2xl shadow-sm border border-slate-200">
+                <div class="w-20 h-20 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl">
+                    <i class="fa-solid fa-clipboard-question"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-900 mb-2">Ready to test your knowledge?</h2>
+                <p class="text-slate-500 mb-8 max-w-md mx-auto">This quiz contains original questions from the review sheet plus new practice questions to test your understanding.</p>
+                <div class="flex justify-center gap-4">
+                    <button onclick="startQuiz(10)" class="bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 font-semibold py-3 px-6 rounded-lg transition">10 Questions</button>
+                    <button onclick="startQuiz(25)" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg transition shadow-md shadow-indigo-200">25 Questions</button>
+                    <button onclick="startQuiz('all')" class="bg-slate-800 hover:bg-slate-900 text-white font-semibold py-3 px-6 rounded-lg transition">All Questions</button>
+                </div>
+            </div>
+
+            <!-- Quiz Interface -->
+            <div id="quiz-interface" class="hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <span class="text-sm font-semibold text-slate-500">Question <span id="current-q-num">1</span> of <span id="total-q-num">--</span></span>
+                    <div class="text-sm font-semibold px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full">Score: <span id="current-score">0</span></div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full bg-slate-200 rounded-full h-2 mb-8">
+                    <div id="progress-bar" class="bg-indigo-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg border border-slate-100 overflow-hidden">
+                    <div class="p-8">
+                        <div class="mb-6">
+                            <span id="q-tag" class="text-xs font-bold tracking-wider uppercase text-slate-400 mb-2 block">Category</span>
+                            <h3 id="q-text" class="text-xl font-semibold text-slate-800 leading-relaxed">Question text goes here...</h3>
+                            <div id="q-image-container" class="mt-4 hidden">
+                                <!-- Images would normally be loaded here, using text description for this static version -->
+                                <div class="bg-slate-100 p-4 rounded text-sm italic text-slate-500 border border-slate-200">
+                                    <i class="fa-regular fa-image mr-2"></i> <span id="q-image-desc"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="options-container" class="space-y-3">
+                            <!-- Options injected by JS -->
+                        </div>
+                    </div>
+                    
+                    <div id="feedback-area" class="hidden bg-slate-50 px-8 py-4 border-t border-slate-100 flex justify-between items-center">
+                        <p id="feedback-text" class="font-medium text-slate-800"></p>
+                        <button onclick="nextQuestion()" class="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition">Next <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Results -->
+            <div id="quiz-results" class="hidden text-center py-12">
+                <div class="mb-6">
+                    <div id="score-circle" class="w-32 h-32 rounded-full border-8 border-indigo-600 flex items-center justify-center mx-auto text-3xl font-bold text-slate-800">
+                        85%
+                    </div>
+                </div>
+                <h2 class="text-3xl font-bold text-slate-900 mb-2">Quiz Complete!</h2>
+                <p id="final-msg" class="text-slate-500 mb-8">Great job practicing.</p>
+                <div class="flex justify-center gap-4">
+                    <button onclick="switchTab('study')" class="text-slate-600 hover:text-indigo-600 font-medium px-4 py-2">Back to Study Guide</button>
+                    <button onclick="location.reload()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-lg shadow-lg shadow-indigo-200 transition">Try Again</button>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 mt-12 py-8">
+        <div class="max-w-6xl mx-auto px-4 text-center text-slate-400 text-sm">
+            <p>&copy; 2024 Earth Science Class Prep.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- DATA ---
+        
+        // Combined Data: Original Test + Generated "New" Questions
+        const questionBank = [
+            // --- Original Questions ---
+            {
+                text: "Jacob has one older brother and one younger sister. He wants to explain relative dating to them using their ages as an example. Which statement describes their ages using relative dating?",
+                options: ["They are all about the same age.", "The boys have different ages from the girl.", "Jacob is younger than his brother but older than his sister.", "Their ages are 14, 12, and 9."],
+                correct: 2,
+                category: "Relative Dating",
+                isOriginal: true
+            },
+            {
+                text: "Earth is approximately 4.6 billion years old. How do scientists determine this?",
+                options: ["measuring the age of the oldest fossils", "using absolute dating techniques on meteorites", "determining the chemical composition of sea-floor sediments", "measuring the age of the oldest glaciers"],
+                correct: 1,
+                category: "Absolute Dating",
+                isOriginal: true
+            },
+            {
+                text: "The diagram shows rock layers that are cut by a fault and two bodies of rock (Rock 1 and Rock 2). What are the relative ages of the features in order of oldest to youngest? (Layer 1 is at the bottom, cut by Rock 2, which is cut by Rock 1, which is cut by Fault)",
+                imgDesc: "Imagine a diagram: Layer 1 is the background. Rock 2 cuts Layer 1. Rock 1 cuts Rock 2. The Fault cuts everything.",
+                options: ["Fault, Rock 2, Layer 1, Rock 1", "Rock 2, Layer 1, Rock 1, Fault", "Layer 1, Rock 2, Rock 1, Fault", "Fault, Rock 1, Rock 2, Layer 1"],
+                correct: 2,
+                category: "Relative Dating",
+                isOriginal: true
+            },
+            {
+                text: "Which is not an accurate statement about the fossil record?",
+                options: ["It is rare for the remains of a soft-bodied organism to become a fossil.", "Land organisms are more likely to fossilize than aquatic organisms.", "Most fossils are found in sedimentary rock.", "The fossil record represents less than one percent of all of the species that ever lived."],
+                correct: 1,
+                category: "Fossils",
+                isOriginal: true
+            },
+            {
+                text: "How does relative dating help determine the age of a fossil?",
+                options: ["It determines whether a fossil formed before or after another fossil.", "It gives us the exact date an organism lived.", "It compares a fossil with its current living relatives and studies the differences.", "It allows us to study the radioactive elements to determine the age."],
+                correct: 0,
+                category: "Relative Dating",
+                isOriginal: true
+            },
+            {
+                text: "Juan is studying fossils. Put the statements in correct order: 1. Sediment buries skeleton. 2. Sediment turns to rock. 3. Organism dies/decomposes. 4. Sediment begins to cover skeleton.",
+                options: ["1, 3, 2, 4", "3, 2, 1, 4", "2, 3, 4, 1", "3, 4, 1, 2"],
+                correct: 3,
+                category: "Fossils",
+                isOriginal: true
+            },
+            {
+                text: "In a diagram of sedimentary rock, Layer A is at the top, D is at the bottom. Which statement is true?",
+                imgDesc: "Diagram shows vertical stack. A (top), B, C, D (bottom).",
+                options: ["Layer A contains the most recently formed rocks and fossils.", "The rocks and fossils in layer B are older than those in layer D.", "The rocks and fossils in layer D are the most recently formed.", "Layer B contains the second-oldest rocks and fossils."],
+                correct: 0,
+                category: "Relative Dating",
+                isOriginal: true
+            },
+            {
+                text: "What is the main criterion that scientists use to decide where to place the boundaries between the major divisions of the geologic time scale?",
+                options: ["major changes in the arrangement of the continents", "major changes that occur in the solar system", "major changes that are recorded in the rock and fossil record", "major changes in the structure of Earth’s layers"],
+                correct: 2,
+                category: "Geologic Time",
+                isOriginal: true
+            },
+            {
+                text: "Which is not an accurate statement about the geological time scale?",
+                options: ["The history of Earth is long and the geologic time scale breaks it into manageable parts.", "The geological time scale is unchanging.", "We have less evidence of Earth’s early history because of rock changes over time.", "Evidence from rocks and fossils has informed the geologic time scale."],
+                correct: 1,
+                category: "Geologic Time",
+                isOriginal: true
+            },
+            {
+                text: "What proportion of the geological time scale is classified as Precambrian time?",
+                options: ["under 10%", "20%", "50%", "over 80%"],
+                correct: 3,
+                category: "Geologic Time",
+                isOriginal: true
+            },
+            {
+                text: "Which example shows that not all geological change occurs slowly?",
+                options: ["meteorite impact", "tectonic plate motion", "widespread glaciation", "weathering and erosion"],
+                correct: 0,
+                category: "Geologic Change",
+                isOriginal: true
+            },
+            {
+                text: "Which statement is not accurate regarding the changes in Earth’s surface over time?",
+                options: ["Now that the Earth has been shaped by geological processes, it will not be reshaped.", "The tectonic plates of Earth can move.", "Sedimentary rock formation took place in the past, and sedimentary rock continues to be formed today.", "The landforms we see today, such as mountains and canyons, formed over millions of years."],
+                correct: 0,
+                category: "Geologic Change",
+                isOriginal: true
+            },
+            {
+                text: "In rock layers of a prairie, a shark fossil is found. No shark fossils are found in layers above it. Which is NOT a conclusion that can be made?",
+                options: ["The layers below the shark fossil are older than the layers above.", "The relative age of the shark fossils cannot be determined since the shark fossils do not appear in all of the rock layers.", "The disappearance of the shark fossils indicates an environmental change.", "The area was once covered by water."],
+                correct: 1,
+                category: "Fossils",
+                isOriginal: true
+            },
+            {
+                text: "A layer of volcanic ash is found between two other rock layers. Absolute dating shows the ash is 65 million years old. What can we conclude?",
+                options: ["The top layer is less than 65 million years old.", "The top layer is also about 65 million years old.", "The bottom layer is less than 65 million years old.", "The bottom layer is also about 65 million years old."],
+                correct: 0,
+                category: "Absolute/Relative Dating",
+                isOriginal: true
+            },
+            {
+                text: "Which of these is not a significant discovery that Charles Walcott made in the Burgess Shale?",
+                options: ["soft tissues of organisms preserved in great detail", "the remains of an ancient ocean", "well-preserved land organisms", "fossils over 500 million years old"],
+                correct: 2,
+                category: "Fossils",
+                isOriginal: true
+            },
+            {
+                text: "Which of these findings could not be used to provide supporting evidence that life on earth has changed over time?",
+                options: ["transitional fossils", "rock layers with no fossils", "increasing complexity of fossils in younger rock layers", "increasing diversity of fossils in rock layers following an extinction"],
+                correct: 1,
+                category: "Evolution Evidence",
+                isOriginal: true
+            },
+            {
+                text: "At one time, several kinds of camels lived in Florida. Which object would be a fossil showing this?",
+                options: ["a sinkhole formed by a retreating glacier", "sedimentary rock that formed a long time ago", "a crystal formation suspended from the ceiling of a cave", "remains of an organism preserved by geologic processes"],
+                correct: 3,
+                category: "Fossils",
+                isOriginal: true
+            },
+            {
+                text: "Which best describes the tiny leg bones that some whales have, which do not aid in movement?",
+                options: ["structures that grow and improve in function as they are used", "structures that are a remnant of the adaptations that the whale’s ancestors needed to survive on land", "structures that will become adaptations when the environment changes", "structures that function at certain times of the year"],
+                correct: 1,
+                category: "Evolution Evidence",
+                isOriginal: true
+            },
+            {
+                text: "An area where a plant thrived for 50 million years suffers a 100-year drought. What evidence might be found in the fossil record?",
+                options: ["Fossils of the plant are abundant right up until the present day.", "Fossils of the plant are present in older rocks but disappear at a point in the fossil record.", "Fossils of the plant appear in recent rock layers but not in older ones.", "It is impossible for the fossil record to show evidence of the drought."],
+                correct: 1,
+                category: "Fossil Record",
+                isOriginal: true
+            },
+            {
+                text: "Which event marks the beginning of the Cambrian Era?",
+                options: ["extinction of the dinosaurs", "first animals with exoskeletons appear", "formation of Earth", "largest mass extinction event in Earth’s history"],
+                correct: 1,
+                category: "Geologic Time",
+                isOriginal: true
+            },
+            {
+                text: "Which event have scientists proposed can be attributed to volcanic eruptions, a drop in sea levels, and a possible large asteroid?",
+                options: ["extinction of the dinosaurs", "end of the last glacial period", "early human ancestors appear", "formation of Earth"],
+                correct: 0,
+                category: "Geologic Time",
+                isOriginal: true
+            },
+            {
+                text: "Which case provides embryological evidence that two species share a common ancestor?",
+                options: ["two species with very similar DNA", "two species with different body structures", "two species with different structures that have similar functions", "two different species with similar patterns of early development"],
+                correct: 3,
+                category: "Evolution Evidence",
+                isOriginal: true
+            },
+            {
+                text: "Two species have similar skeletal structures that have different functions. What does this suggest?",
+                options: ["They live in the same habitat.", "They share a common ancestor that also had a similar structure.", "One species never learned to use the structure properly.", "They do not share a common ancestor."],
+                correct: 1,
+                category: "Evolution Evidence",
+                isOriginal: true
+            },
+            {
+                text: "Snakes have traces of leglike structures that are not used for movement. Which inference is supported by this?",
+                options: ["Snakes share a common ancestor with animals that have legs.", "Snakes do not have ancestors.", "Snakes and animals that have legs are the same species.", "Snakes are an example of transitional fossils."],
+                correct: 0,
+                category: "Evolution Evidence",
+                isOriginal: true
+            },
+            {
+                text: "Tara compares embryos of parrotfish and salamanders. They follow similar developmental pathways. What does this suggest?",
+                options: ["they use organs for different functions", "they have the same genetic makeup", "they are found in the fossil record", "they likely share a common ancestor"],
+                correct: 3,
+                category: "Evolution Evidence",
+                isOriginal: true
+            },
+            {
+                text: "Which of these is least likely to be used to infer evolutionary relationships?",
+                options: ["similarities between living and fossilized organisms", "similarities among embryos of organisms", "similarities at the genetic and molecular level", "similarities in habitats"],
+                correct: 3,
+                category: "Evolution Evidence",
+                isOriginal: true
+            },
+            {
+                text: "The table shows data about three mammals. They share similar DNA and bone structures. What is the most reasonable conclusion?",
+                options: ["The organisms lack any shared genetic material.", "The organisms all belong to the domain Archaea.", "The organisms all belong to a different genus.", "The organisms share a common ancestor."],
+                correct: 3,
+                category: "Evolution Evidence",
+                isOriginal: true
+            },
+            {
+                text: "How long ago did whales and pigs have a common ancestor (based on the diagram model)?",
+                options: ["about 65 million years", "about 55 million years", "about 15 million years", "about 45 million years"],
+                correct: 1,
+                category: "Evolution Evidence",
+                isOriginal: true
+            },
+            {
+                text: "What should you do during the last five minutes of class and until the bell rings?",
+                options: ["Pack up early and line up at the door", "Stand near the door and wait for the bell", "Move around the room to talk with classmates", "Stay in your seat until the bell rings"],
+                correct: 3,
+                category: "Class Rules",
+                isOriginal: true
+            },
+            {
+                text: "After a lab or classroom activity, what are you responsible for cleaning up?",
+                options: ["Only your own materials", "Everything in the room", "All trash and materials around your table area (shared with your partner)", "Nothing—the custodian will clean up"],
+                correct: 2,
+                category: "Class Rules",
+                isOriginal: true
+            },
+            {
+                text: "Which of the following is allowed in the classroom?",
+                options: ["Snacks during work time", "Gum, as long as it’s quiet", "Water only", "Sports drinks or juice"],
+                correct: 2,
+                category: "Class Rules",
+                isOriginal: true
+            },
+            {
+                text: "What is the late assignment policy?",
+                options: ["Late work is accepted for full credit if you explain why", "Late work loses 10% per day and is not accepted after 5 days", "Late work can be turned in anytime for half credit", "Late work is never accepted"],
+                correct: 1,
+                category: "Class Rules",
+                isOriginal: true
+            },
+            {
+                text: "What does it mean to be prepared for science class?",
+                options: ["Sitting at your desk with binder, utensil, and iPad put away unless instructed", "Having your iPad out and logging in while you wait", "Talking across the room while gathering materials", "Waiting until the teacher gives directions before getting anything out"],
+                correct: 0,
+                category: "Class Rules",
+                isOriginal: true
+            },
+            {
+                text: "When should you be in your seat, quiet, and prepared for class?",
+                options: ["A few minutes after the bell rings", "When the teacher finishes taking attendance", "When the bell rings", "When you feel ready"],
+                correct: 2,
+                category: "Class Rules",
+                isOriginal: true
+            },
+            {
+                text: "What should you do immediately when Mr. Marino rings the chime bell?",
+                options: ["Finish what you are saying and then stop", "Voices off, eyes on the teacher, and give full attention", "Keep working until directions are repeated", "Look at your classmates to see what to do"],
+                correct: 1,
+                category: "Class Rules",
+                isOriginal: true
+            },
+
+            // --- GENERATED QUESTIONS (Test Bank Expansion) ---
+            {
+                text: "A scientist finds a rock containing Uranium-238. By measuring the ratio of Uranium to Lead, she determines the rock is 300 million years old. This is an example of:",
+                options: ["Relative Dating", "Superposition", "Absolute Dating", "The Principle of Horizontality"],
+                correct: 2,
+                category: "Absolute Dating",
+                isOriginal: false
+            },
+            {
+                text: "If you find a fossil of a fish on the top of a mountain, what does this evidence suggest about the mountain's history?",
+                options: ["The fish climbed the mountain.", "The mountain was once underwater.", "Birds carried the fish to the top.", "The mountain formed before the fish existed."],
+                correct: 1,
+                category: "Fossils",
+                isOriginal: false
+            },
+            {
+                text: "A dike (intrusion of magma) cuts through three layers of sedimentary rock. Which is the youngest feature?",
+                options: ["The bottom sedimentary layer", "The top sedimentary layer", "The dike (magma intrusion)", "The middle sedimentary layer"],
+                correct: 2,
+                category: "Relative Dating",
+                isOriginal: false
+            },
+            {
+                text: "Why are there gaps in the fossil record?",
+                options: ["Scientists haven't looked hard enough.", "Most organisms decompose before they can fossilize.", "All ancient organisms had soft bodies.", "Fossils are destroyed by sunlight."],
+                correct: 1,
+                category: "Fossils",
+                isOriginal: false
+            },
+            {
+                text: "The human appendix is a small organ that doesn't seem to have a major digestive function today, but was likely used by our ancestors. This is an example of:",
+                options: ["A homologous structure", "A vestigial structure", "Embryological development", "Artificial selection"],
+                correct: 1,
+                category: "Evolution Evidence",
+                isOriginal: false
+            },
+            {
+                text: "Bats, whales, and humans all have a very similar bone structure in their forelimbs (wings/fins/arms), despite using them for different things. This suggests:",
+                options: ["They evolved in the exact same environment.", "They share a common ancestor.", "They are all the same species.", "They developed these bones by accident."],
+                correct: 1,
+                category: "Evolution Evidence",
+                isOriginal: false
+            },
+            {
+                text: "You turned in your homework 2 days late. According to the class policy, what is the penalty?",
+                options: ["No penalty.", "20% deduction.", "50% deduction.", "It is a zero."],
+                correct: 1,
+                category: "Class Rules",
+                isOriginal: false
+            },
+            {
+                text: "Which period constitutes the vast majority (over 80%) of Earth's history?",
+                options: ["The Jurassic Period", "Precambrian Time", "The Cenozoic Era", "The Cambrian Period"],
+                correct: 1,
+                category: "Geologic Time",
+                isOriginal: false
+            },
+            {
+                text: "Sudden, rapid geological changes can be caused by:",
+                options: ["Erosion over millions of years", "Volcanic eruptions or asteroids", "Plate tectonics moving 1cm per year", "Deposition of sediment"],
+                correct: 1,
+                category: "Geologic Change",
+                isOriginal: false
+            },
+            {
+                text: "If you are comparing the DNA of a chimpanzee and a human and find they are 98% identical, this supports the theory of:",
+                options: ["Superposition", "Absolute Dating", "Common Ancestry", "Fossilization"],
+                correct: 2,
+                category: "Evolution Evidence",
+                isOriginal: false
+            },
+            {
+                text: "When the bell rings to end class, you should:",
+                options: ["Run out immediately.", "Wait for the teacher to dismiss you.", "Stand by the door.", "Start talking loudly."],
+                correct: 1,
+                category: "Class Rules",
+                isOriginal: false
+            },
+            {
+                text: "A fossil that is used to define and identify a particular time period is called a:",
+                options: ["Trace fossil", "Index fossil", "Mold fossil", "Cast fossil"],
+                correct: 1,
+                category: "Fossils", // Extension concept often taught with this unit
+                isOriginal: false
+            }
+        ];
+
+        // --- STATE ---
+        let currentQuiz = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let userAnswers = [];
+
+        // --- FUNCTIONS ---
+
+        function switchTab(tab) {
+            const studyBtn = document.getElementById('btn-study');
+            const quizBtn = document.getElementById('btn-quiz');
+            const studyView = document.getElementById('view-study');
+            const quizView = document.getElementById('view-quiz');
+
+            if (tab === 'study') {
+                studyBtn.classList.replace('text-slate-600', 'bg-indigo-50');
+                studyBtn.classList.replace('hover:bg-slate-50', 'text-indigo-700');
+                studyBtn.classList.remove('hover:text-indigo-600');
+                
+                quizBtn.classList.replace('bg-indigo-50', 'text-slate-600');
+                quizBtn.classList.replace('text-indigo-700', 'hover:bg-slate-50');
+                quizBtn.classList.add('hover:text-indigo-600');
+
+                studyView.classList.remove('hidden');
+                quizView.classList.add('hidden');
+            } else {
+                quizBtn.classList.replace('text-slate-600', 'bg-indigo-50');
+                quizBtn.classList.replace('hover:bg-slate-50', 'text-indigo-700');
+                quizBtn.classList.remove('hover:text-indigo-600');
+
+                studyBtn.classList.replace('bg-indigo-50', 'text-slate-600');
+                studyBtn.classList.replace('text-indigo-700', 'hover:bg-slate-50');
+                studyBtn.classList.add('hover:text-indigo-600');
+
+                studyView.classList.add('hidden');
+                quizView.classList.remove('hidden');
+            }
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function startQuiz(count) {
+            // Reset state
+            currentQuestionIndex = 0;
+            score = 0;
+            userAnswers = [];
+            
+            // Prepare questions
+            let pool = [...questionBank];
+            shuffleArray(pool);
+            
+            if (count !== 'all') {
+                currentQuiz = pool.slice(0, count);
+            } else {
+                currentQuiz = pool;
+            }
+
+            // Update UI
+            document.getElementById('total-q-num').innerText = currentQuiz.length;
+            document.getElementById('quiz-start').classList.add('hidden');
+            document.getElementById('quiz-results').classList.add('hidden');
+            document.getElementById('quiz-interface').classList.remove('hidden');
+            
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = currentQuiz[currentQuestionIndex];
+            
+            // Update Headers
+            document.getElementById('current-q-num').innerText = currentQuestionIndex + 1;
+            document.getElementById('current-score').innerText = score;
+            const progressPct = (currentQuestionIndex / currentQuiz.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPct}%`;
+
+            // Update Text
+            document.getElementById('q-tag').innerText = q.category + (q.isOriginal ? "" : " (Practice)");
+            document.getElementById('q-text').innerText = q.text;
+            
+            // Image Description Logic
+            const imgContainer = document.getElementById('q-image-container');
+            if(q.imgDesc) {
+                imgContainer.classList.remove('hidden');
+                document.getElementById('q-image-desc').innerText = "Visual Aid: " + q.imgDesc;
+            } else {
+                imgContainer.classList.add('hidden');
+            }
+
+            // Generate Options
+            const optsContainer = document.getElementById('options-container');
+            optsContainer.innerHTML = '';
+            
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left p-4 rounded-lg border border-slate-200 hover:bg-indigo-50 hover:border-indigo-200 transition flex items-center group`;
+                btn.onclick = () => checkAnswer(index, btn);
+                btn.innerHTML = `
+                    <div class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center mr-4 group-hover:bg-indigo-200 group-hover:text-indigo-700 font-bold text-sm">
+                        ${String.fromCharCode(65 + index)}
+                    </div>
+                    <span class="text-slate-700 font-medium">${opt}</span>
+                `;
+                optsContainer.appendChild(btn);
+            });
+
+            // Reset Feedback area
+            document.getElementById('feedback-area').classList.add('hidden');
+        }
+
+        function checkAnswer(selectedIndex, btnElement) {
+            // Disable all buttons
+            const buttons = document.getElementById('options-container').querySelectorAll('button');
+            buttons.forEach(b => b.disabled = true);
+
+            const q = currentQuiz[currentQuestionIndex];
+            const isCorrect = selectedIndex === q.correct;
+
+            if (isCorrect) {
+                score++;
+                btnElement.classList.add('correct-answer');
+                document.getElementById('feedback-text').innerHTML = `<span class="text-green-600 font-bold"><i class="fa-solid fa-check-circle"></i> Correct!</span>`;
+            } else {
+                btnElement.classList.add('wrong-answer');
+                // Highlight correct one
+                buttons[q.correct].classList.add('correct-answer');
+                document.getElementById('feedback-text').innerHTML = `<span class="text-red-600 font-bold"><i class="fa-solid fa-xmark-circle"></i> Incorrect.</span> The correct answer was ${String.fromCharCode(65 + q.correct)}.`;
+            }
+
+            document.getElementById('current-score').innerText = score;
+            document.getElementById('feedback-area').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex < currentQuiz.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-interface').classList.add('hidden');
+            document.getElementById('quiz-results').classList.remove('hidden');
+            
+            const pct = Math.round((score / currentQuiz.length) * 100);
+            const circle = document.getElementById('score-circle');
+            
+            circle.innerText = `${pct}%`;
+            
+            let msg = "";
+            let colorClass = "";
+            
+            if (pct >= 90) { msg = "Outstanding! You're ready for the test."; colorClass = "border-green-500 text-green-600"; }
+            else if (pct >= 80) { msg = "Great job! Just review a few small details."; colorClass = "border-indigo-500 text-indigo-600"; }
+            else if (pct >= 70) { msg = "Good effort. Review the study guide for the ones you missed."; colorClass = "border-yellow-500 text-yellow-600"; }
+            else { msg = "Keep studying! Read through the guide again and retry."; colorClass = "border-red-500 text-red-600"; }
+            
+            circle.className = `w-32 h-32 rounded-full border-8 flex items-center justify-center mx-auto text-3xl font-bold ${colorClass}`;
+            document.getElementById('final-msg').innerText = msg;
+        }
+
+        // Initialize
+        switchTab('study');
+
+    </script>
+</body>
+</html>
